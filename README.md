@@ -2,7 +2,7 @@
 
 **Live page:** https://www.complexitygroup.org/model-SOSIEL-harvest-extension/
 
-**Version:** 1.2.1, for LANDIS-II v8.
+**Version:** 3.0.0, for LANDIS-II v8.
 
 This is a fork of [LANDIS-II-Foundation/Extension-SOSIEL-Harvest](https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest).
 
