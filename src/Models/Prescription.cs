@@ -25,6 +25,9 @@ namespace Landis.Extension.SOSIELHarvest.Models
 
         public string Name { get; }
 
+        /// <summary>
+        /// Biomass to harvest in each management area and timestep, in metric tons.
+        /// </summary>
         public float TargetHarvestSize { get; set; }
 
         public ReadOnlyCollection<SiteSelectionRule> SiteSelectionRules { get; }
