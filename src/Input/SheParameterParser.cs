@@ -168,6 +168,10 @@ namespace Landis.Extension.SOSIELHarvest.Input
                 var targetHarvestSize = new InputVar<float>("TargetHarvestSize");
                 ReadVar(targetHarvestSize);
 
+                // Versions up to 1.2.1 read this value in g/m2, so show the unit in the log.
+                PlugIn.ModelCore.UI.WriteLine("    {0}: TargetHarvestSize is {1} metric tons",
+                    moduleName.Value.Actual, targetHarvestSize.Value.Actual);
+
                 var prescription = new Prescription(moduleName.Value) {TargetHarvestSize = targetHarvestSize.Value};
 
                 while (CurrentName != "ForestType")

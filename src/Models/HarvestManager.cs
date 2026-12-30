@@ -61,8 +61,7 @@ namespace Landis.Extension.SOSIELHarvest.Models
                     if (sitesInQualifyingStands[prescription].Contains(availableSite.Location)
                         && prescription.CheckSiteToHarvest(siteCohorts))
                     {
-                        if (harvested.ContainsKey(prescription) &&
-                            harvested[prescription] >= prescription.TargetHarvestSize)
+                        if (IsTargetReached(prescription, harvested[prescription]))
                             continue;
 
                         _harvestPrescriptionName[availableSite] = prescription.Name;
@@ -111,12 +110,20 @@ namespace Landis.Extension.SOSIELHarvest.Models
             return harvested;
         }
 
+        /// <summary>
+        /// Compares the biomass harvested, in g/m2 added up over the sites, with the target in metric tons.
+        /// </summary>
+        private static bool IsTargetReached(Prescription prescription, int harvested)
+        {
+            // 1 g/m2 is 0.01 metric tons per hectare, and the cell area is in hectares.
+            return harvested / 100.0 * PlugIn.ModelCore.CellArea >= prescription.TargetHarvestSize;
+        }
+
         private bool CheckIsLimitReached(Dictionary<Prescription, int> harvested)
         {
             foreach (var prescription in _prescriptions)
             {
-                if (harvested.ContainsKey(prescription) &&
-                    harvested[prescription] < prescription.TargetHarvestSize)
+                if (!IsTargetReached(prescription, harvested[prescription]))
                     return false;
             }
 
