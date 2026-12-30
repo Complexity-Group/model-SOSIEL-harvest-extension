@@ -1,0 +1,40 @@
+C:\Program Files\LANDIS-II-v8\v8\Landis.Extensions.dll
+LANDIS-II 3.0
+Extensions Administration Tool 8.0
+Copyright 2005-2006 University of Wisconsin
+Copyright 2011 Portland State University
+
+Extension    "Biomass Succession"
+Version      7.3.1
+Type         succession
+Assembly     Landis.Extension.Succession.Biomass-v7
+Class        Landis.Extension.Succession.Biomass.PlugIn
+Description  "Succession with biomass cohorts"
+
+Extension    "Dynamic Fire System"
+Version      4.1
+Type         disturbance:fire
+Assembly     Landis.Extension.DynamicFire-v4
+Class        Landis.Extension.DynamicFire.PlugIn
+Description  "Dynamic Fire System"
+
+Extension    "Dynamic Fuel System"
+Version      4.1
+Type         disturbance:fuels
+Assembly     Landis.Extension.DynamicFuels-v4
+Class        Landis.Extension.DynamicFuels.PlugIn
+Description  "Dynamic Fuel assignment extension"
+
+Extension    "Output Biomass"
+Version      4.1
+Type         output
+Assembly     Landis.Extension.Output.Biomass-v4
+Class        Landis.Extension.Output.Biomass.PlugIn
+Description  "Output biomass maps"
+
+Extension    "SOSIEL Harvest"
+Version      3.1.0
+Type         disturbance:harvest
+Assembly     Landis.Extension.SOSIELHarvest-v2
+Class        Landis.Extension.SOSIELHarvest.PlugIn
+Description  "SOSIEL Harvesting for biomass cohorts"

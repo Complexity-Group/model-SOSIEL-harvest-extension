@@ -1,0 +1,145 @@
+  Determining projects to restore...
+  Retrying 'FindPackagesByIdAsync' for source 'https://www.myget.org/F/landis-ii-v8/api/v3/flatcontainer/microsoft.netcore.platforms/index.json'.
+  An error occurred while sending the request.
+    Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host..
+    An existing connection was forcibly closed by the remote host.
+  Restored D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\src\sosiel-harvest.csproj (in 8.09 sec).
+  sosiel-harvest -> D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\src\bin\Debug\netstandard2.0\Landis.Extension.SOSIELHarvest-v2.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.64
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Parsing [Setup] section, line 34
+Parsing [Setup] section, line 35
+Parsing [Setup] section, line 36
+Parsing [Setup] section, line 37
+Parsing [Setup] section, line 38
+Reading file (LicenseFile)
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Run] section, line 72
+Parsing [Run] section, line 73
+Parsing [UninstallRun] section, line 77
+Parsing [Files] section, line 48
+Parsing [Files] section, line 49
+Parsing [Files] section, line 50
+Parsing [Files] section, line 55
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Extension.BiomassHarvest-v7.dll
+Parsing [Files] section, line 56
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.BiomassHarvest-v4.dll
+Parsing [Files] section, line 57
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.HarvestManagement-v5.dll
+Parsing [Files] section, line 58
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.SiteHarvest-v3.dll
+Parsing [Files] section, line 59
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\CsvHelper.dll
+Parsing [Files] section, line 60
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Newtonsoft.Json.dll
+Parsing [Files] section, line 61
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\NLog.dll
+Parsing [Files] section, line 62
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Microsoft.CSharp.dll
+Parsing [Files] section, line 67
+   Reading version info: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\SHE 3.1.0.txt
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Extension.SOSIELHarvest-v2.dll
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\SOSIEL-v3.dll
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\SOSIEL.VBGP-v1.dll
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Extension.BiomassHarvest-v7.dll   (7.0.0.0)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.BiomassHarvest-v4.dll   (4.0.0.0)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.HarvestManagement-v5.dll   (5.0.0.0)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Landis.Library.SiteHarvest-v3.dll   (3.0.0.0)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\CsvHelper.dll   (12.2.3.0)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Newtonsoft.Json.dll   (13.0.2.27524)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\NLog.dll   (6.0.1.4190)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\..\src\bin\Debug\netstandard2.0\Microsoft.CSharp.dll   (4.6.26515.6)
+   Compressing: D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\SHE 3.1.0.txt
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+Warning: There are [UninstallRun] section entries without a RunOnceId parameter. By assigning a string to RunOnceId, you can ensure that a particular [UninstallRun] entry will only be executed once during uninstallation. See the "[UninstallRun]" topic in help file for more information.
+
+Successful compile (1.797 sec). Resulting Setup program filename is:
+D:\a\model-SOSIEL-harvest-extension\model-SOSIEL-harvest-extension\stage\LANDIS-II-V8 SOSIEL Harvest 3.1.0-setup.exe
+6E85EDFC31 7.0.0.0 lib/Landis.Extension.BiomassHarvest-v7.dll
+CE3F0C8362 4.0 lib/Landis.Library.BiomassHarvest-v4.dll
+7ECC30BA69 5.0 lib/Landis.Library.HarvestManagement-v5.dll
+97AA0DC185 2.1.1 lib/Landis.Library.Metadata-v2.dll
+AA853EFA2F 2.0 lib/Landis.Library.Parameters-v2.dll
+EEE1717F07 3.0 lib/Landis.Library.SiteHarvest-v3.dll
+869660FC3B 10.1.2 lib/Landis.Library.Succession-v10.dll
+9A5CE75011 2.0.2 lib/Landis.Library.UniversalCohorts-v2.dll
+4D566395A8 3.1.0 lib/SOSIEL-v3.dll
+8C332F73EA 1.0 lib/SOSIEL.VBGP-v1.dll
+4A40845B16 12.2.3.0 netstandard2.0/CsvHelper.dll
+27C7236112 3.0.1.0 netstandard2.0/Landis.Core.dll
+6E85EDFC31 7.0.0.0 netstandard2.0/Landis.Extension.BiomassHarvest-v7.dll
+247BD237A7 3.1.0 netstandard2.0/Landis.Extension.SOSIELHarvest-v2.dll
+CE3F0C8362 4.0 netstandard2.0/Landis.Library.BiomassHarvest-v4.dll
+7ECC30BA69 5.0 netstandard2.0/Landis.Library.HarvestManagement-v5.dll
+97AA0DC185 2.1.1 netstandard2.0/Landis.Library.Metadata-v2.dll
+AA853EFA2F 2.0 netstandard2.0/Landis.Library.Parameters-v2.dll
+EEE1717F07 3.0 netstandard2.0/Landis.Library.SiteHarvest-v3.dll
+869660FC3B 10.1.2 netstandard2.0/Landis.Library.Succession-v10.dll
+9A5CE75011 2.0.2 netstandard2.0/Landis.Library.UniversalCohorts-v2.dll
+6C2E51B380 2.0.1 netstandard2.0/Landis.SpatialModeling.dll
+7676341593 2.0.0 netstandard2.0/Landis.Utilities.dll
+A6E3110115 2.0.14.0 netstandard2.0/log4net.dll
+9E0C911589 4.6.26515.06 netstandard2.0/Microsoft.CSharp.dll
+9E7EE62A4A 13.0.2.27524 netstandard2.0/Newtonsoft.Json.dll
+2E2AF169EF 6.0.1.4190 netstandard2.0/NLog.dll
+4D566395A8 3.1.0 netstandard2.0/SOSIEL-v3.dll
+8C332F73EA 1.0 netstandard2.0/SOSIEL.VBGP-v1.dll
+9444B5A41A 4.6.25519.03 netstandard2.0/System.Buffers.dll
+E814B79F17 4.6.26515.06 netstandard2.0/System.Configuration.ConfigurationManager.dll
+5DC9F4C8D5 4.6.26515.06 netstandard2.0/System.Memory.dll
+2324EE5A35 4.6.25519.03 netstandard2.0/System.Numerics.Vectors.dll
+5F46797379 4.6.25519.03 netstandard2.0/System.Reflection.TypeExtensions.dll
+9272618952  netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll
+92A0CB0275 4.6.26515.06 netstandard2.0/System.Security.AccessControl.dll
+80566F0839 4.6.26515.06 netstandard2.0/System.Security.Cryptography.ProtectedData.dll
+8CA99B4D76 4.6.26515.06 netstandard2.0/System.Security.Permissions.dll
+680D6D767C 4.6.26515.06 netstandard2.0/System.Security.Principal.Windows.dll
+99CB344BAD 4.3.0.151 netstandard2.0/Troschuetz.Random.dll

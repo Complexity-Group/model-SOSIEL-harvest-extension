@@ -1,0 +1,17 @@
+6E85EDFC31 7.0.0.0 Landis.Extension.BiomassHarvest-v7.dll
+E9F5A09369 4.1 Landis.Extension.DynamicFire-v4.dll
+5F4395F680 4.1.0 Landis.Extension.DynamicFuels-v4.dll
+0532A5D4A7 4.1 Landis.Extension.Output.Biomass-v4.dll
+247BD237A7 3.1.0 Landis.Extension.SOSIELHarvest-v2.dll
+90B7361715 7.3.1 Landis.Extension.Succession.Biomass-v7.dll
+CE3F0C8362 4.0 Landis.Library.BiomassHarvest-v4.dll
+8C32DECFF6 6.0.1 Landis.Library.Climate-v6.dll
+7ECC30BA69 5.0 Landis.Library.HarvestManagement-v5.dll
+B11DB9B4DD 2.0 Landis.Library.InitialCommunity.Universal-v2.dll
+97AA0DC185 2.1.1 Landis.Library.Metadata-v2.dll
+AA853EFA2F 2.0 Landis.Library.Parameters-v2.dll
+EEE1717F07 3.0 Landis.Library.SiteHarvest-v3.dll
+869660FC3B 10.1.2 Landis.Library.Succession-v10.dll
+9A5CE75011 2.0.2 Landis.Library.UniversalCohorts-v2.dll
+4D566395A8 3.1.0 SOSIEL-v3.dll
+8C332F73EA 1.0 SOSIEL.VBGP-v1.dll

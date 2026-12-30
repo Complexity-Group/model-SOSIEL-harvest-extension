@@ -1,0 +1,268 @@
+  Loading DecisionOptionAttributes from input_SOSIEL_SHE_DecisionOptionAttributes.csv
+  Loading DecisionOptionAntecedentAttributes from input_SOSIEL_SHE_DecisionOptionAntecedentAttributes.csv
+  Loading AgentGoalAttributes from input_SOSIEL_SHE_AgentGoalAttributes.csv
+  Loading AgentVariables from input_SOSIEL_SHE_AgentVariables.csv
+  Loading AgentDecisionOptionAttributes from input_SOSIEL_SHE_AgentDecisionOptionAttributes.csv
+  SosielHarvestAlgorithm: Initializing agents...
+  SosielHarvestAlgorithm: Initializing probabilities...
+SHE: Running for time=10
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:                     0
+		Harvested:                   0
+		MaturityPercent:          0.00
+  SosielHarvestAlgorithm: Initializing first iteration...
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: 
+		FM1_1: harvested 0 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=20
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               237,892
+		Harvested:                   0
+		MaturityPercent:         60.02
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 173 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=30
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               249,904
+		Harvested:               3,006
+		MaturityPercent:         32.65
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 337 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=40
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               257,711
+		Harvested:               3,016
+		MaturityPercent:         34.98
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 483 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=50
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               258,576
+		Harvested:               3,015
+		MaturityPercent:         34.70
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 1212 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=60
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               262,323
+		Harvested:               3,041
+		MaturityPercent:         34.51
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 1674 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=70
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               261,050
+		Harvested:               3,009
+		MaturityPercent:         34.22
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 729 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=80
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               262,843
+		Harvested:               3,013
+		MaturityPercent:         34.22
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 867 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=90
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               263,321
+		Harvested:               3,014
+		MaturityPercent:         33.70
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 805 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=100
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               264,013
+		Harvested:               3,002
+		MaturityPercent:         32.99
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 794 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=110
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               263,950
+		Harvested:               3,022
+		MaturityPercent:         32.97
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 760 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=120
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               266,189
+		Harvested:               3,010
+		MaturityPercent:         33.28
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 671 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=130
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               266,879
+		Harvested:               3,009
+		MaturityPercent:         32.33
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 727 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=140
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               268,691
+		Harvested:               3,015
+		MaturityPercent:         32.73
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 717 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=150
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               267,960
+		Harvested:               3,016
+		MaturityPercent:         31.63
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 598 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=160
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               269,107
+		Harvested:               3,024
+		MaturityPercent:         31.77
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 762 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=170
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               268,933
+		Harvested:               3,021
+		MaturityPercent:         31.62
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 818 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=180
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               269,117
+		Harvested:               3,008
+		MaturityPercent:         31.16
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 755 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=190
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               273,137
+		Harvested:               3,016
+		MaturityPercent:         30.75
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 700 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+SHE: Running for time=200
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               273,864
+		Harvested:               3,019
+		MaturityPercent:         30.34
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 815 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
