@@ -10,8 +10,8 @@ The SOSIEL (pronounced ˈsōSHəl and stands for Self-Organizing Social & Induct
 
 # Release Notes
 
-- Latest official release: Version 2.0 — July 2025
-- [SHE User Guide](https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest/blob/master/docs/SOSIEL%20Harvest%20Extension%20v2.0%20User%20Guide.pdf).
+- Latest release: Version 1.2.0 for LANDIS-II v8 — July 2025
+- [SHE User Guide](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/docs/SOSIEL%20Harvest%20Extension%20v1.2.0%20User%20Guide.pdf).
 
 # Requirements
 
@@ -23,7 +23,7 @@ To use SHE, you need:
 
 # Download and Install the Extension
 
-The latest version can be downloaded [here](https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest/blob/master/deploy/installer/LANDIS-II-V8%20SOSIEL%20Harvest%202.0-setup.exe).  (Look for the download icon in the upper right corner.)  Launch the installer.
+The latest version can be downloaded [here](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/deploy/installer/LANDIS-II-V8%20SOSIEL%20Harvest%201.2.0-setup.exe).  (Look for the download icon in the upper right corner.)  Launch the installer.
 
 # Example Files
 
