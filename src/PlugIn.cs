@@ -13,6 +13,8 @@ using Landis.Extension.SOSIELHarvest.Input;
 using Landis.Extension.SOSIELHarvest.Models;
 using Landis.Extension.SOSIELHarvest.Services;
 
+using SOSIEL.Randoms;
+
 namespace Landis.Extension.SOSIELHarvest
 {
     public class PlugIn : ExtensionMain
@@ -132,6 +134,11 @@ namespace Landis.Extension.SOSIELHarvest
         public override void Initialize()
         {
             ModelCore.UI.WriteLine("Initializing {0}...", Name);
+
+            // Makes the agents' choices repeatable when the scenario sets RandomNumberSeed. This does not draw
+            // from the LANDIS-II generator. SOSIEL has one generator for all modes, so set its seed only once.
+            LinearUniformRandom.SetSeed(unchecked((int)ModelCore.Generator.Seed));
+
             Timestep = _sheParameters.Timestep;
             _configuration = ConfigurationParser.MakeConfiguration(_sheParameters, _sosielParameters);
 
