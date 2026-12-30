@@ -30,7 +30,7 @@ The latest version can be downloaded [here](https://github.com/Complexity-Group/
 
 # Example Files
 
-Example files can be [downloaded from GitHub](https://downgit.github.io/#/home?url=https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest/tree/master/tests/Core8.0-SOSIEL2.0).
+Example files can be [downloaded from GitHub](https://downgit.github.io/#/home?url=https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/tree/master/tests/Core8.0-SOSIEL3.0).
 
 # Citation
 
