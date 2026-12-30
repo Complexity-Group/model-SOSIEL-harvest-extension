@@ -13,6 +13,7 @@ namespace Landis.Extension.SOSIELHarvest.Models
 {
     public class HarvestManager
     {
+        private readonly Area _area;
         private readonly IEnumerable<Prescription> _prescriptions;
         private readonly ISiteVar<string> _harvestPrescriptionName;
         private readonly ISiteVar<SiteCohorts> _siteCohorts;
@@ -28,6 +29,7 @@ namespace Landis.Extension.SOSIELHarvest.Models
         public HarvestManager(Area area, IEnumerable<Prescription> prescriptions,
             ISiteVar<string> harvestPrescriptionName, ISiteVar<SiteCohorts> siteCohorts)
         {
+            _area = area;
             _prescriptions = prescriptions.ToList();
             _harvestPrescriptionName = harvestPrescriptionName;
             _siteCohorts = siteCohorts;
@@ -47,13 +49,17 @@ namespace Landis.Extension.SOSIELHarvest.Models
             foreach (var prescription in _prescriptions)
                 harvested[prescription] = 0;
 
+            // Check the stands before anything is cut, so that harvesting does not change which ones qualify.
+            var sitesInQualifyingStands = GetSitesInQualifyingStands();
+
             foreach (var availableSite in GetSitesByRandomWalk())
             {
                 var harvestedAtSite = 0;
                 foreach (var prescription in _prescriptions)
                 {
                     var siteCohorts = _siteCohorts[availableSite];
-                    if (prescription.CheckSiteToHarvest(siteCohorts))
+                    if (sitesInQualifyingStands[prescription].Contains(availableSite.Location)
+                        && prescription.CheckSiteToHarvest(siteCohorts))
                     {
                         if (harvested.ContainsKey(prescription) &&
                             harvested[prescription] >= prescription.TargetHarvestSize)
@@ -75,6 +81,22 @@ namespace Landis.Extension.SOSIELHarvest.Models
 
             _isHarvestingFinished = true;
             return harvested.Sum(pair => pair.Value);
+        }
+
+        private Dictionary<Prescription, HashSet<Location>> GetSitesInQualifyingStands()
+        {
+            var sites = _prescriptions.ToDictionary(p => p, p => new HashSet<Location>());
+            foreach (var stand in _area.ManagementArea)
+            {
+                var standSites = stand.ToList();
+                var standCohorts = standSites.Select(site => _siteCohorts[site]).ToList();
+                foreach (var prescription in _prescriptions)
+                {
+                    if (prescription.CheckStandToHarvest(standCohorts))
+                        sites[prescription].UnionWith(standSites.Select(site => site.Location));
+                }
+            }
+            return sites;
         }
 
         private int HarvestSite(Prescription prescription, ActiveSite activeSite, ISiteCohorts siteCohorts)
