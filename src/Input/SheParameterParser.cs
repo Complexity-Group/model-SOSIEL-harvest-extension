@@ -27,9 +27,6 @@ namespace Landis.Extension.SOSIELHarvest.Input
 
             // Note: Default mode 2 is already set in the SheParameters constructor
             // Debugger.Launch();
-            if (CurrentName.Equals("Mode"))
-                sheParameters.Modes = ParseModes();
-
             const string kTimeStep = "Timestep";
             var continueLoop = true;
             while (continueLoop && !string.IsNullOrEmpty(CurrentName))
@@ -38,6 +35,18 @@ namespace Landis.Extension.SOSIELHarvest.Input
 
                 switch (CurrentName)
                 {
+                    case "Mode":
+                        sheParameters.Modes = ParseModes();
+                        break;
+
+                    case "ManagementAreas":
+                        sheParameters.ManagementAreaFileName = ParseFileName();
+                        break;
+
+                    case "Stands":
+                        sheParameters.StandsFileName = ParseFileName();
+                        break;
+
                     case "Mode1SpeciesBiomassLogFile":
                     case "Mode2SpeciesBiomassLogFile":
                     case "Mode3SpeciesBiomassLogFile":
@@ -134,6 +143,13 @@ namespace Landis.Extension.SOSIELHarvest.Input
             return mode.Value.Actual.Split(',').Select(s => int.Parse(s)).ToList();
         }
 
+        private string ParseFileName()
+        {
+            var fileName = new InputVar<string>(CurrentName);
+            ReadVar(fileName);
+            return fileName.Value;
+        }
+
         private List<Prescription> ParsePrescriptions()
         {
             var prescriptions = new List<Prescription>();
@@ -213,21 +229,39 @@ namespace Landis.Extension.SOSIELHarvest.Input
             var managementArea = new InputVar<string>("ManagementArea");
             var siteSelectionMethod = new InputVar<string>("SiteSelectionMethod");
             var agentMode = new InputVar<int>("AgentMode");
-            // var hasMode1 = modes.Contains(1);
 
             while (!AtEndOfInput && CurrentName != "OUTPUTS")
             {
                 var currentLine = new StringReader(CurrentLine);
                 ReadValue(agent, currentLine);
                 ReadValue(managementArea, currentLine);
-                ReadValue(siteSelectionMethod, currentLine);
-                ReadValue(agentMode, currentLine);
+
+                // The site selection method can be omitted, since there is only one.
+                var agentSiteSelectionMethod = SiteSelectionMethod.RandomWalk;
+                if (HasMoreValues(currentLine))
+                {
+                    ReadValue(siteSelectionMethod, currentLine);
+                    agentSiteSelectionMethod = (SiteSelectionMethod)Enum.Parse(
+                        typeof(SiteSelectionMethod), siteSelectionMethod.Value.String);
+                }
+
+                // The mode can be omitted when all agents share a single mode.
+                int mode;
+                if (modes.Count > 1 || HasMoreValues(currentLine))
+                {
+                    ReadValue(agentMode, currentLine);
+                    mode = agentMode.Value;
+                }
+                else
+                {
+                    mode = modes[0];
+                }
+
                 var agentToManagementArea = new AgentToManagementArea()
                 {
                     Agent = agent.Value,
-                    SiteSelectionMethod =
-                        (SiteSelectionMethod)Enum.Parse(typeof(SiteSelectionMethod), siteSelectionMethod.Value.String),
-                    AgentMode = agentMode.Value
+                    SiteSelectionMethod = agentSiteSelectionMethod,
+                    AgentMode = mode
                 };
                 agentToManagementArea.ManagementAreas.AddRange(managementArea.Value.String.Split(','));
                 agentToManagementList.Add(agentToManagementArea);
@@ -235,6 +269,12 @@ namespace Landis.Extension.SOSIELHarvest.Input
             }
 
             return agentToManagementList;
+        }
+
+        private static bool HasMoreValues(StringReader currentLine)
+        {
+            TextReader.SkipWhitespace(currentLine);
+            return currentLine.Peek() != -1;
         }
     }
 }
