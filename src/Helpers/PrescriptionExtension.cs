@@ -19,7 +19,7 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
 {
     public static class PrescriptionExtension
     {
-        public static Prescription Copy(this Prescription prescription, string newName, double cuttingMultiplier)
+        public static Prescription Copy(this Prescription prescription, string newName)
         {
             var name = newName;
             var standRankingMethod = CopyStandRankingMethod(prescription.StandRankingMethod);
@@ -34,12 +34,12 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
                 // and the repeat harvest, so copy from the fields that always hold the initial ones.
                 var initialCohortCutter =
                     GetTypePrivateField<ICohortCutter>(singleRepeatHarvest, "initialCohortCutter");
-                var initialCohortCutterCopy = CopyCohortCutter(initialCohortCutter, cuttingMultiplier);
+                var initialCohortCutterCopy = CopyCohortCutter(initialCohortCutter);
                 var initialSpeciesToPlant =
                     GetTypePrivateField<Planting.SpeciesList>(singleRepeatHarvest, "initialSpeciesToPlant");
                 var additionalCohortCutter =
                     GetTypePrivateField<ICohortCutter>(singleRepeatHarvest, "additionalCohortCutter");
-                var additionalCohortCutterCopy = CopyCohortCutter(additionalCohortCutter, cuttingMultiplier);
+                var additionalCohortCutterCopy = CopyCohortCutter(additionalCohortCutter);
                 var additionalSpeciesToPlant =
                     GetTypePrivateField<Planting.SpeciesList>(singleRepeatHarvest, "additionalSpeciesToPlant");
                 prescriptionCopy = new SingleRepeatHarvest(name, standRankingMethod, siteSelector,
@@ -49,7 +49,7 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
             else
             {
                 var cohortCutter = GetTypePrivateField<ICohortCutter>(prescription, "cohortCutter");
-                var cohortCutterCopy = CopyCohortCutter(cohortCutter, cuttingMultiplier);
+                var cohortCutterCopy = CopyCohortCutter(cohortCutter);
                 if (prescription is RepeatHarvest repeatHarvest)
                 {
                     prescriptionCopy = new RepeatHarvest(name, standRankingMethod, siteSelector, cohortCutterCopy,
@@ -222,7 +222,7 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
             return siteSelectorCopy;
         }
 
-        private static ICohortCutter CopyCohortCutter(ICohortCutter cohortCutter, double cuttingMultiplier)
+        private static ICohortCutter CopyCohortCutter(ICohortCutter cohortCutter)
         {
             ICohortSelector cohortSelectorCopy;
 
@@ -269,33 +269,7 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
                     GetTypePrivateField<PartialCohortSelectors>(partialCohortCutter,
                         "partialCohortSelectors");
 
-                // Build new selectors, so that the original prescription keeps its own percentages.
-                var selectorsCopy = new PartialCohortSelectors();
-                foreach (var selector in selectors)
-                {
-                    var partialCohortSelector = selector.Value;
-                    var percentageList =
-                        GetTypePrivateField<IDictionary<ushort, Percentage>>(partialCohortSelector,
-                            "percentages");
-
-                    var percentageListCopy = new Dictionary<ushort, Percentage>();
-
-                    foreach (var percentage in percentageList)
-                    {
-                        var newValue = percentage.Value * cuttingMultiplier;
-                        if (newValue > 1) newValue = 1;
-                        percentageListCopy.Add(percentage.Key, new Percentage(newValue));
-                    }
-
-                    var agesAndRanges =
-                        GetTypePrivateField<AgesAndRanges>(partialCohortSelector, "agesAndRanges");
-                    var ages = GetTypePrivateField<List<ushort>>(agesAndRanges, "ages");
-                    var ranges = GetTypePrivateField<List<AgeRange>>(agesAndRanges, "ranges");
-                    selectorsCopy[selector.Key] = new Landis.Library.BiomassHarvest.SpecificAgesCohortSelector(
-                        ages, ranges, percentageListCopy);
-                }
-
-                return new PartialCohortCutter(cohortSelectorCopy, selectorsCopy, HarvestExtensionMain.ExtType);
+                return new PartialCohortCutter(cohortSelectorCopy, selectors, HarvestExtensionMain.ExtType);
             }
 
             return new WholeCohortCutter(cohortSelectorCopy, HarvestExtensionMain.ExtType);

@@ -179,11 +179,9 @@ namespace Landis.Extension.SOSIELHarvest.Models
             {
                 case "PercentOfHarvestArea":
                 {
-                    var newAreaToHarvest = new Percentage(doModel.ConsequentValue / 100);
-                    double cuttingMultiplier =
-                        areaToHarvest.Value > 0 ? newAreaToHarvest.Value / areaToHarvest.Value : 1;
-                    areaToHarvest = newAreaToHarvest;
-                    newPrescription = appliedPrescription.Prescription.Copy(doModel.Name, cuttingMultiplier);
+                    // Only the area changes. The percentages cut from each cohort stay as in the original.
+                    areaToHarvest = new Percentage(doModel.ConsequentValue / 100);
+                    newPrescription = appliedPrescription.Prescription.Copy(doModel.Name);
                     break;
                 }
                 default: throw new Exception($"Invalid parameter {doModel.ConsequentVariable}");
