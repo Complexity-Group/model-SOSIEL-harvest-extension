@@ -1,0 +1,268 @@
+  Loading DecisionOptionAttributes from input_SOSIEL_SHE_DecisionOptionAttributes.csv
+  Loading DecisionOptionAntecedentAttributes from input_SOSIEL_SHE_DecisionOptionAntecedentAttributes.csv
+  Loading AgentGoalAttributes from input_SOSIEL_SHE_AgentGoalAttributes.csv
+  Loading AgentVariables from input_SOSIEL_SHE_AgentVariables.csv
+  Loading AgentDecisionOptionAttributes from input_SOSIEL_SHE_AgentDecisionOptionAttributes.csv
+  SosielHarvestAlgorithm: Initializing agents...
+  SosielHarvestAlgorithm: Initializing probabilities...
+SHE: Running for time=10
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:                     0
+		Harvested:                   0
+		MaturityPercent:          0.00
+  SosielHarvestAlgorithm: Initializing first iteration...
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=20
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               237,892
+		Harvested:                   0
+		MaturityPercent:         60.02
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=30
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               247,119
+		Harvested:              67,028
+		MaturityPercent:         25.44
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=40
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               253,617
+		Harvested:              34,281
+		MaturityPercent:         29.95
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=50
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               254,820
+		Harvested:              19,883
+		MaturityPercent:         31.50
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=60
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               255,085
+		Harvested:              17,349
+		MaturityPercent:         31.66
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=70
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               254,940
+		Harvested:              13,160
+		MaturityPercent:         32.18
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=80
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               253,729
+		Harvested:              17,180
+		MaturityPercent:         31.49
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=90
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               252,155
+		Harvested:              17,388
+		MaturityPercent:         31.63
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=100
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               252,232
+		Harvested:              17,306
+		MaturityPercent:         32.39
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=110
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               249,957
+		Harvested:              17,597
+		MaturityPercent:         31.89
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=120
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               250,314
+		Harvested:              15,929
+		MaturityPercent:         31.40
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=130
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               250,293
+		Harvested:              17,150
+		MaturityPercent:         31.86
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=140
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               249,864
+		Harvested:              16,648
+		MaturityPercent:         31.46
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=150
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               248,994
+		Harvested:              16,836
+		MaturityPercent:         31.59
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=160
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               250,921
+		Harvested:              17,664
+		MaturityPercent:         31.61
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=170
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               251,588
+		Harvested:              16,433
+		MaturityPercent:         31.40
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=180
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               250,152
+		Harvested:              16,287
+		MaturityPercent:         31.66
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=190
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               251,942
+		Harvested:              16,572
+		MaturityPercent:         31.82
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****
+SHE: Running for time=200
+SHE: ***** Executing mode #2 *****
+	Run Sosiel with parameters:
+	Area: 1
+		Biomass:               250,832
+		Harvested:              17,263
+		MaturityPercent:         31.58
+	Sosiel: There are no new prescriptions.
+Run Mode2 harvesting ...
+Mode 2: Generating and applying prescriptions ...
+Mode 2: Running BiomassHarvest ...
+Mode 2: Harvesting finished.
+SHE: ***** Finished executing mode #2 *****

@@ -1,0 +1,50 @@
+core: exit 0
+install fuel41: exit 0
+install fire41: exit 0
+install out41: exit 0
+install bsnew: exit 0
+install she300: exit 0
+install she: exit 0
+mode1    CellLength  	100 << meters, 100 x 100 m = 1 ha
+mode2    CellLength  	100 << meters, 100 x 100 m = 1 ha
+mode1-choiceA    CellLength  	100 << meters, 100 x 100 m = 1 ha
+mode1-choiceB    CellLength  	100 << meters, 100 x 100 m = 1 ha
+mode1 exit 0
+   dataset created: biomass/biomass-confsens-200.img
+      Writing confrslt biomass map to biomass/biomass-confrslt-200.img ...
+   dataset created: biomass/biomass-confrslt-200.img
+      Writing brdlsens biomass map to biomass/biomass-brdlsens-200.img ...
+   dataset created: biomass/biomass-brdlsens-200.img
+      Writing brdlrslt biomass map to biomass/biomass-brdlrslt-200.img ...
+   dataset created: biomass/biomass-brdlrslt-200.img
+   Model run is complete.
+mode2 exit 0
+   dataset created: biomass/biomass-confsens-200.img
+      Writing confrslt biomass map to biomass/biomass-confrslt-200.img ...
+   dataset created: biomass/biomass-confrslt-200.img
+      Writing brdlsens biomass map to biomass/biomass-brdlsens-200.img ...
+   dataset created: biomass/biomass-brdlsens-200.img
+      Writing brdlrslt biomass map to biomass/biomass-brdlrslt-200.img ...
+   dataset created: biomass/biomass-brdlrslt-200.img
+   Model run is complete.
+mode1-choiceA exit 0
+   dataset created: biomass/biomass-confsens-100.img
+      Writing confrslt biomass map to biomass/biomass-confrslt-100.img ...
+   dataset created: biomass/biomass-confrslt-100.img
+      Writing brdlsens biomass map to biomass/biomass-brdlsens-100.img ...
+   dataset created: biomass/biomass-brdlsens-100.img
+      Writing brdlrslt biomass map to biomass/biomass-brdlrslt-100.img ...
+   dataset created: biomass/biomass-brdlrslt-100.img
+   Model run is complete.
+mode1-choiceB exit 0
+   dataset created: biomass/biomass-confsens-100.img
+      Writing confrslt biomass map to biomass/biomass-confrslt-100.img ...
+   dataset created: biomass/biomass-confrslt-100.img
+      Writing brdlsens biomass map to biomass/biomass-brdlsens-100.img ...
+   dataset created: biomass/biomass-brdlsens-100.img
+      Writing brdlrslt biomass map to biomass/biomass-brdlrslt-100.img ...
+   dataset created: biomass/biomass-brdlrslt-100.img
+   Model run is complete.
+same seed twice, output_SOSIEL_Harvest_FM1.csv identical: True
+same seed twice, spp-biomass-log.csv identical: True
+SOSIEL library installed: 4d566395a8f5fcabf9f8210cc7c629e445a18c29408e36873d2398b1823db966

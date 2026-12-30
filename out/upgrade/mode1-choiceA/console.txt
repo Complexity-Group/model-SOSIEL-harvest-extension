@@ -1,0 +1,1186 @@
+LANDIS-II 8.0 (8)
+
+Loading scenario from file "scenario_SHE.txt" ...
+Initialized random number generator with user-supplied seed = 1,234
+Loading species data from file "species.txt" ...
+Loading ecoregions from file "ecoregions.txt" ...
+Core metadata:
+LANDIS-II v8.0, Seed: 1234, ecoregions.img, ecoregions.txt, species.txt
+Succession:
+Biomass Succession Version: 7.3.1, Input: biomass-succession.txt
+Disturbance Extensions:
+SOSIEL Harvest Version: 3.1.0, Input: input_SHE.txt
+Dynamic Fuel System Version: 4.1, Input: dynamic-fire_SetUpFuel.txt
+Dynamic Fire System Version: 4.1, Input: dynamic-fire_SetUpFire.txt
+Other Extensions:
+Output Biomass Version: 4.1, Input: output_Biomass.txt
+
+No pause processes specified, continuing normally
+Initializing landscape from ecoregions map "ecoregions.img" ...
+Cell length = 100 m, cell area = 1 ha
+Map dimensions: 100 rows by 100 columns = 10,000 cells
+Sites: 10,000 active (100.0%), 0 inactive (0.0%)
+  reading in ecoregion from ecoregions.img 
+Loading Biomass Succession extension ...
+   Begin reading FIRE REDUCTION parameters.
+   Begin reading HARVEST REDUCTION parameters.
+   Registering Data:  Succession.UniversalCohorts.
+   Registering Data:  Succession.WoodyDebris.
+   Registering Data:  Succession.Litter.
+   Registering Data:  Succession.MaxBiomass.
+   Generating summary table...
+   Registering Data:  TimeOfLastSuccession.
+   Registering Data:  Shade.
+   Creating Dispersal Neighborhood List.
+   Dispersal:  NeighborRadius=5050, CellLength=100, numCellRadius=50
+   Loading initial communities from file "./biomass-succession_InitialCommunities.csv" ...
+   Reading initial communities map "./biomass-succession_InitialCommunities.img" ...
+Loading SOSIEL Harvest extension ...
+  Loading SHE parameters from 'input_SHE.txt'
+    MM1-1_DO1: TargetHarvestSize is 2000 metric tons
+    MM1-1_DO2: TargetHarvestSize is 500 metric tons
+    MM2-1_DO1: TargetHarvestSize is 1000 metric tons
+  Loading SOSIEL SHE parameters from input_SOSIEL_SHE.txt
+  Loading DecisionOptionAttributes from input_SOSIEL_SHE_DecisionOptionAttributes.csv
+  Loading DecisionOptionAntecedentAttributes from input_SOSIEL_SHE_DecisionOptionAntecedentAttributes.csv
+  Loading AgentGoalAttributes from input_SOSIEL_SHE_AgentGoalAttributes.csv
+  Loading AgentVariables from input_SOSIEL_SHE_AgentVariables.csv
+  Loading AgentDecisionOptionAttributes from input_SOSIEL_SHE_AgentDecisionOptionAttributes.csv
+   Registering Data:  Harvest.PrescriptionName.
+   Registering Data:  Harvest.TimeOfLastEvent.
+   Registering Data:  Harvest.CohortsDamaged.
+  All parameters loaded.
+Loading Dynamic Fuel System extension ...
+   Reading in the Fuel Assignment table...
+   Reading in the Disturbance Type table...
+   Reading in map names...
+Loading Dynamic Fire System extension ...
+   Registering Data:  Fire.FireRegion.
+   Registering Data:  Fire.Severity.
+   Registering Data:  Fire.LastSeverity.
+   Registering Data:  Fire.TimeOfLastEvent.
+   Begin parsing SPECIES table.
+   Loading FireRegion data...
+   Loading Seasons data...
+   Loading Fuels data...
+   Loading Fire Damage data...
+   Loading Weather Data...
+Initializing SOSIEL Harvest...
+  Creating operation mode #1 instance
+  Initializing operation mode #1
+  Creating SOSIEL algorithm instance
+  Initializing SOSIEL algorithm instance
+  SosielHarvestAlgorithm: Initializing agents...
+  SosielHarvestAlgorithm: Initializing probabilities...
+ClearHarvested: agent FM1
+  Removing old output files...
+  Initialization complete.
+   Registering Data:  Fuels.CFSFuelType.
+   Registering Data:  Fuels.DecidFuelType.
+   Registering Data:  Fuels.PercentConifer.
+   Registering Data:  Fuels.PercentHardwood.
+   Registering Data:  Fuels.PercentDeadFir.
+   Initializing Fire Events...
+   Opening and Initializing Fire log files "dynamic-fire-event-log.csv" and "dynamic-fire-summary-log.csv"...
+   Generating event table...
+   Generating summary table...
+Loading Output Biomass extension ...
+   Generating summary table...
+Using the following extensions ...
+   Extension Name            Extension Filename       
+   --------------            ------------------       
+   Biomass Succession        biomass-succession.txt   
+   SOSIEL Harvest            input_SHE.txt            
+   Dynamic Fuel System       dynamic-fire_SetUpFuel.txt
+   Dynamic Fire System       dynamic-fire_SetUpFire.txt
+   Output Biomass            output_Biomass.txt       
+
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-0.img ...
+dataset created: biomass/biomass-TotalBiomass-0.img
+   Writing woody biomass map to biomass/biomass-woody-0.img ...
+dataset created: biomass/biomass-woody-0.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-0.img ...
+dataset created: biomass/biomass-non-woody-0.img
+   Writing confsens biomass map to biomass/biomass-confsens-0.img ...
+dataset created: biomass/biomass-confsens-0.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-0.img ...
+dataset created: biomass/biomass-confrslt-0.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-0.img ...
+dataset created: biomass/biomass-brdlsens-0.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-0.img ...
+dataset created: biomass/biomass-brdlrslt-0.img
+Current time: 10
+Running SOSIEL Harvest ...
+SHE: Running for time=10
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:                     0
+		Harvested:                   0
+		MaturityPercent:          0.00
+  SosielHarvestAlgorithm: Initializing first iteration...
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: 
+		FM1_1: harvested 0 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-10.img...
+dataset created: fire/FuelType-10.img
+   Writing % Conifer map to fire/PctConifer-10.img ...
+dataset created: fire/PctConifer-10.img
+   Writing % Dead Fir map to fire/PctDeadFir-10.img ...
+dataset created: fire/PctDeadFir-10.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-10.img ...
+dataset created: fire/severity-10.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-10.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-10.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-10.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-10.img ...
+dataset created: biomass/biomass-TotalBiomass-10.img
+   Writing woody biomass map to biomass/biomass-woody-10.img ...
+dataset created: biomass/biomass-woody-10.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-10.img ...
+dataset created: biomass/biomass-non-woody-10.img
+   Writing confsens biomass map to biomass/biomass-confsens-10.img ...
+dataset created: biomass/biomass-confsens-10.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-10.img ...
+dataset created: biomass/biomass-confrslt-10.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-10.img ...
+dataset created: biomass/biomass-brdlsens-10.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-10.img ...
+dataset created: biomass/biomass-brdlrslt-10.img
+Current time: 20
+Running SOSIEL Harvest ...
+SHE: Running for time=20
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               237,914
+		Harvested:                   0
+		MaturityPercent:         60.49
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 131 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-20.img...
+dataset created: fire/FuelType-20.img
+   Writing % Conifer map to fire/PctConifer-20.img ...
+dataset created: fire/PctConifer-20.img
+   Writing % Dead Fir map to fire/PctDeadFir-20.img ...
+dataset created: fire/PctDeadFir-20.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-20.img ...
+dataset created: fire/severity-20.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-20.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-20.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-20.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-20.img ...
+dataset created: biomass/biomass-TotalBiomass-20.img
+   Writing woody biomass map to biomass/biomass-woody-20.img ...
+dataset created: biomass/biomass-woody-20.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-20.img ...
+dataset created: biomass/biomass-non-woody-20.img
+   Writing confsens biomass map to biomass/biomass-confsens-20.img ...
+dataset created: biomass/biomass-confsens-20.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-20.img ...
+dataset created: biomass/biomass-confrslt-20.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-20.img ...
+dataset created: biomass/biomass-brdlsens-20.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-20.img ...
+dataset created: biomass/biomass-brdlrslt-20.img
+Current time: 30
+Running SOSIEL Harvest ...
+SHE: Running for time=30
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               248,756
+		Harvested:               1,508
+		MaturityPercent:         33.48
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 93 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-30.img...
+dataset created: fire/FuelType-30.img
+   Writing % Conifer map to fire/PctConifer-30.img ...
+dataset created: fire/PctConifer-30.img
+   Writing % Dead Fir map to fire/PctDeadFir-30.img ...
+dataset created: fire/PctDeadFir-30.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-30.img ...
+dataset created: fire/severity-30.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-30.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-30.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-30.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-30.img ...
+dataset created: biomass/biomass-TotalBiomass-30.img
+   Writing woody biomass map to biomass/biomass-woody-30.img ...
+dataset created: biomass/biomass-woody-30.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-30.img ...
+dataset created: biomass/biomass-non-woody-30.img
+   Writing confsens biomass map to biomass/biomass-confsens-30.img ...
+dataset created: biomass/biomass-confsens-30.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-30.img ...
+dataset created: biomass/biomass-confrslt-30.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-30.img ...
+dataset created: biomass/biomass-brdlsens-30.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-30.img ...
+dataset created: biomass/biomass-brdlrslt-30.img
+Current time: 40
+Running SOSIEL Harvest ...
+SHE: Running for time=40
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               258,878
+		Harvested:               1,521
+		MaturityPercent:         34.71
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 201 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-40.img...
+dataset created: fire/FuelType-40.img
+   Writing % Conifer map to fire/PctConifer-40.img ...
+dataset created: fire/PctConifer-40.img
+   Writing % Dead Fir map to fire/PctDeadFir-40.img ...
+dataset created: fire/PctDeadFir-40.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-40.img ...
+dataset created: fire/severity-40.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-40.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-40.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-40.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-40.img ...
+dataset created: biomass/biomass-TotalBiomass-40.img
+   Writing woody biomass map to biomass/biomass-woody-40.img ...
+dataset created: biomass/biomass-woody-40.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-40.img ...
+dataset created: biomass/biomass-non-woody-40.img
+   Writing confsens biomass map to biomass/biomass-confsens-40.img ...
+dataset created: biomass/biomass-confsens-40.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-40.img ...
+dataset created: biomass/biomass-confrslt-40.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-40.img ...
+dataset created: biomass/biomass-brdlsens-40.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-40.img ...
+dataset created: biomass/biomass-brdlrslt-40.img
+Current time: 50
+Running SOSIEL Harvest ...
+SHE: Running for time=50
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               260,347
+		Harvested:               1,533
+		MaturityPercent:         34.28
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 184 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-50.img...
+dataset created: fire/FuelType-50.img
+   Writing % Conifer map to fire/PctConifer-50.img ...
+dataset created: fire/PctConifer-50.img
+   Writing % Dead Fir map to fire/PctDeadFir-50.img ...
+dataset created: fire/PctDeadFir-50.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-50.img ...
+dataset created: fire/severity-50.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-50.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-50.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-50.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-50.img ...
+dataset created: biomass/biomass-TotalBiomass-50.img
+   Writing woody biomass map to biomass/biomass-woody-50.img ...
+dataset created: biomass/biomass-woody-50.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-50.img ...
+dataset created: biomass/biomass-non-woody-50.img
+   Writing confsens biomass map to biomass/biomass-confsens-50.img ...
+dataset created: biomass/biomass-confsens-50.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-50.img ...
+dataset created: biomass/biomass-confrslt-50.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-50.img ...
+dataset created: biomass/biomass-brdlsens-50.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-50.img ...
+dataset created: biomass/biomass-brdlrslt-50.img
+Current time: 60
+Running SOSIEL Harvest ...
+SHE: Running for time=60
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               262,427
+		Harvested:               1,502
+		MaturityPercent:         33.90
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 191 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-60.img...
+dataset created: fire/FuelType-60.img
+   Writing % Conifer map to fire/PctConifer-60.img ...
+dataset created: fire/PctConifer-60.img
+   Writing % Dead Fir map to fire/PctDeadFir-60.img ...
+dataset created: fire/PctDeadFir-60.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-60.img ...
+dataset created: fire/severity-60.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-60.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-60.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-60.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-60.img ...
+dataset created: biomass/biomass-TotalBiomass-60.img
+   Writing woody biomass map to biomass/biomass-woody-60.img ...
+dataset created: biomass/biomass-woody-60.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-60.img ...
+dataset created: biomass/biomass-non-woody-60.img
+   Writing confsens biomass map to biomass/biomass-confsens-60.img ...
+dataset created: biomass/biomass-confsens-60.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-60.img ...
+dataset created: biomass/biomass-confrslt-60.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-60.img ...
+dataset created: biomass/biomass-brdlsens-60.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-60.img ...
+dataset created: biomass/biomass-brdlrslt-60.img
+Current time: 70
+Running SOSIEL Harvest ...
+SHE: Running for time=70
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               261,632
+		Harvested:               1,522
+		MaturityPercent:         34.04
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 965 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-70.img...
+dataset created: fire/FuelType-70.img
+   Writing % Conifer map to fire/PctConifer-70.img ...
+dataset created: fire/PctConifer-70.img
+   Writing % Dead Fir map to fire/PctDeadFir-70.img ...
+dataset created: fire/PctDeadFir-70.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-70.img ...
+dataset created: fire/severity-70.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-70.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-70.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-70.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-70.img ...
+dataset created: biomass/biomass-TotalBiomass-70.img
+   Writing woody biomass map to biomass/biomass-woody-70.img ...
+dataset created: biomass/biomass-woody-70.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-70.img ...
+dataset created: biomass/biomass-non-woody-70.img
+   Writing confsens biomass map to biomass/biomass-confsens-70.img ...
+dataset created: biomass/biomass-confsens-70.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-70.img ...
+dataset created: biomass/biomass-confrslt-70.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-70.img ...
+dataset created: biomass/biomass-brdlsens-70.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-70.img ...
+dataset created: biomass/biomass-brdlrslt-70.img
+Current time: 80
+Running SOSIEL Harvest ...
+SHE: Running for time=80
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               262,118
+		Harvested:               3,019
+		MaturityPercent:         34.32
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 755 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-80.img...
+dataset created: fire/FuelType-80.img
+   Writing % Conifer map to fire/PctConifer-80.img ...
+dataset created: fire/PctConifer-80.img
+   Writing % Dead Fir map to fire/PctDeadFir-80.img ...
+dataset created: fire/PctDeadFir-80.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-80.img ...
+dataset created: fire/severity-80.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-80.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-80.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-80.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-80.img ...
+dataset created: biomass/biomass-TotalBiomass-80.img
+   Writing woody biomass map to biomass/biomass-woody-80.img ...
+dataset created: biomass/biomass-woody-80.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-80.img ...
+dataset created: biomass/biomass-non-woody-80.img
+   Writing confsens biomass map to biomass/biomass-confsens-80.img ...
+dataset created: biomass/biomass-confsens-80.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-80.img ...
+dataset created: biomass/biomass-confrslt-80.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-80.img ...
+dataset created: biomass/biomass-brdlsens-80.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-80.img ...
+dataset created: biomass/biomass-brdlrslt-80.img
+Current time: 90
+Running SOSIEL Harvest ...
+SHE: Running for time=90
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               263,559
+		Harvested:               3,020
+		MaturityPercent:         33.93
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO2,MM2-1_DO1
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+   WARNING: Prescription MM1-1_DO2 not found in the Biomass Succession Harvest Effects Table
+		FM1_1: harvested 214 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-90.img...
+dataset created: fire/FuelType-90.img
+   Writing % Conifer map to fire/PctConifer-90.img ...
+dataset created: fire/PctConifer-90.img
+   Writing % Dead Fir map to fire/PctDeadFir-90.img ...
+dataset created: fire/PctDeadFir-90.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-90.img ...
+dataset created: fire/severity-90.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-90.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-90.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-90.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-90.img ...
+dataset created: biomass/biomass-TotalBiomass-90.img
+   Writing woody biomass map to biomass/biomass-woody-90.img ...
+dataset created: biomass/biomass-woody-90.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-90.img ...
+dataset created: biomass/biomass-non-woody-90.img
+   Writing confsens biomass map to biomass/biomass-confsens-90.img ...
+dataset created: biomass/biomass-confsens-90.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-90.img ...
+dataset created: biomass/biomass-confrslt-90.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-90.img ...
+dataset created: biomass/biomass-brdlsens-90.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-90.img ...
+dataset created: biomass/biomass-brdlrslt-90.img
+Current time: 100
+Running SOSIEL Harvest ...
+SHE: Running for time=100
+SHE: ***** Executing mode #1 *****
+	Run Sosiel with parameters:
+	Area: FM1_1
+		Biomass:               264,831
+		Harvested:               1,534
+		MaturityPercent:         33.27
+	Sosiel: There are no new prescriptions.
+Run Mode1 harvesting ...
+ClearHarvested: agent FM1
+		FM1_1: decisions: MM1-1_DO1,MM2-1_DO1
+		FM1_1: harvested 848 sites
+Mode 1: Harvesting finished.
+SHE: ***** Finished executing mode #1 *****
+Running Dynamic Fuel System ...
+  Re-initializing all values to zero...
+  Calculating the Fuel Type Index for all active cells...
+   Writing Fuel map to fire/FuelType-100.img...
+dataset created: fire/FuelType-100.img
+   Writing % Conifer map to fire/PctConifer-100.img ...
+dataset created: fire/PctConifer-100.img
+   Writing % Dead Fir map to fire/PctDeadFir-100.img ...
+dataset created: fire/PctDeadFir-100.img
+Running Dynamic Fire System ...
+   Initializing Fuel Type.
+   Processing landscape for Fire events ...
+   Dynamic Fire:  Filling open types as needed ...
+   Dynamic Fire:  Igniting Fires ...
+   Writing Fire severity map to fire/severity-100.img ...
+dataset created: fire/severity-100.img
+   Writing Travel Time output map to ./DFFS-output/TimeOfLastFire-100.tif ...
+dataset created: ./DFFS-output/TimeOfLastFire-100.tif
+Running Biomass Succession ...
+growing cohorts ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Computing shade ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+Cohort reproduction ...
+% done:   0%  10%  20%  30%  40%  50%  60%  70%  80%  90%  100%
+          |----|----|----|----|----|----|----|----|----|----|
+Progress: +++++++++++++++++++++++++++++++++++++++++++++++++++
+dataset created: biomass-succession\biomass-anpp-100.tif
+Running Output Biomass ...
+   Writing total biomass map to biomass/biomass-TotalBiomass-100.img ...
+dataset created: biomass/biomass-TotalBiomass-100.img
+   Writing woody biomass map to biomass/biomass-woody-100.img ...
+dataset created: biomass/biomass-woody-100.img
+   Writing non-woody biomass map to biomass/biomass-non-woody-100.img ...
+dataset created: biomass/biomass-non-woody-100.img
+   Writing confsens biomass map to biomass/biomass-confsens-100.img ...
+dataset created: biomass/biomass-confsens-100.img
+   Writing confrslt biomass map to biomass/biomass-confrslt-100.img ...
+dataset created: biomass/biomass-confrslt-100.img
+   Writing brdlsens biomass map to biomass/biomass-brdlsens-100.img ...
+dataset created: biomass/biomass-brdlsens-100.img
+   Writing brdlrslt biomass map to biomass/biomass-brdlrslt-100.img ...
+dataset created: biomass/biomass-brdlrslt-100.img
+Model run is complete.
