@@ -103,8 +103,11 @@ namespace Landis.Extension.SOSIELHarvest.Models
         {
             int harvested = 0;
             foreach (var siteHarvestingRule in prescription.SiteHarvestingRules)
-                harvested += siteCohorts.ReduceOrKillCohorts(new Disturbance(activeSite, siteHarvestingRule));
-            //SiteVars.Cohorts[site].ReduceOrKillCohorts(this);
+            {
+                var disturbance = new Disturbance(activeSite, siteHarvestingRule);
+                siteCohorts.ReduceOrKillCohorts(disturbance);
+                harvested += disturbance.HarvestedBiomass;
+            }
             return harvested;
         }
 

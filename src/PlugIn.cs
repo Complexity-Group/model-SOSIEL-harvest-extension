@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 using Landis.Core;
 using Landis.Extension.SOSIELHarvest.Configuration;
@@ -51,6 +52,7 @@ namespace Landis.Extension.SOSIELHarvest
         public override void LoadParameters(string dataFile, ICore modelCore)
         {
             ModelCore = modelCore;
+            CheckSuccessionExtension();
 
             ModelCore.UI.WriteLine("  Loading SHE parameters from '{0}'", dataFile);
             var sheParameterParser = new SheParameterParser();
@@ -96,6 +98,35 @@ namespace Landis.Extension.SOSIELHarvest
             }
 
             ModelCore.UI.WriteLine("  All parameters loaded.");
+        }
+
+        /// <summary>
+        /// Stops with a clear message when the succession extension uses a different cohort library.
+        /// </summary>
+        private static void CheckSuccessionExtension()
+        {
+            try
+            {
+                FindCohorts();
+            }
+            catch (Exception e) when (e is ApplicationException || e is FileNotFoundException
+                || e is FileLoadException || e is TypeLoadException)
+            {
+                throw new ApplicationException(
+                    $"{ExtensionName} cannot read the forest cohorts of the succession extension. This version needs" +
+                    " Biomass Succession 7.3.1 or later. If you use Dynamic Fuel System, Dynamic Fire System or" +
+                    " Output Biomass, they need to be version 4.1 or later. Details: " + e.Message, e);
+            }
+        }
+
+        /// <summary>
+        /// Kept apart from its caller, because .NET loads the cohort library when it compiles this method. A
+        /// missing library then raises an exception that the caller can catch.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void FindCohorts()
+        {
+            SiteVars.Initialize();
         }
 
         public override void Initialize()
