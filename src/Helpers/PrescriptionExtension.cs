@@ -10,6 +10,7 @@ using Landis.Core;
 using Landis.Library.BiomassHarvest;
 using Landis.Library.HarvestManagement;
 using Landis.Library.SiteHarvest;
+using Landis.Library.Succession;
 using Landis.Utilities;
 
 using SpecificAgesCohortSelector = Landis.Library.SiteHarvest.SpecificAgesCohortSelector;
@@ -25,26 +26,41 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
             var siteSelector = CopySiteSelector(prescription.SiteSelectionMethod);
             var minTimeSinceDamage = prescription.MinTimeSinceDamage;
             var preventEstablishment = prescription.PreventEstablishment;
-            var cohortCutter = GetTypePrivateField<ICohortCutter>(prescription, "cohortCutter");
-            var cohortCutterCopy = CopyCohortCutter(cohortCutter, cuttingMultiplier);
 
             Prescription prescriptionCopy;
             if (prescription is SingleRepeatHarvest singleRepeatHarvest)
             {
+                // A single repeat harvest switches its current cutter and planting list between the initial
+                // and the repeat harvest, so copy from the fields that always hold the initial ones.
+                var initialCohortCutter =
+                    GetTypePrivateField<ICohortCutter>(singleRepeatHarvest, "initialCohortCutter");
+                var initialCohortCutterCopy = CopyCohortCutter(initialCohortCutter, cuttingMultiplier);
+                var initialSpeciesToPlant =
+                    GetTypePrivateField<Planting.SpeciesList>(singleRepeatHarvest, "initialSpeciesToPlant");
                 var additionalCohortCutter =
                     GetTypePrivateField<ICohortCutter>(singleRepeatHarvest, "additionalCohortCutter");
                 var additionalCohortCutterCopy = CopyCohortCutter(additionalCohortCutter, cuttingMultiplier);
-                prescriptionCopy = new SingleRepeatHarvest(name, standRankingMethod, siteSelector, cohortCutterCopy, null,
-                    additionalCohortCutterCopy, null, minTimeSinceDamage, preventEstablishment, singleRepeatHarvest.Interval);
-            }
-            else if (prescription is RepeatHarvest repeatHarvest)
-            {
-                prescriptionCopy = new RepeatHarvest(name, standRankingMethod, siteSelector, cohortCutterCopy, null,
-                    minTimeSinceDamage, preventEstablishment, repeatHarvest.Interval, repeatHarvest.TimesToRepeat);
+                var additionalSpeciesToPlant =
+                    GetTypePrivateField<Planting.SpeciesList>(singleRepeatHarvest, "additionalSpeciesToPlant");
+                prescriptionCopy = new SingleRepeatHarvest(name, standRankingMethod, siteSelector,
+                    initialCohortCutterCopy, initialSpeciesToPlant, additionalCohortCutterCopy, additionalSpeciesToPlant,
+                    minTimeSinceDamage, preventEstablishment, singleRepeatHarvest.Interval);
             }
             else
             {
-                prescriptionCopy = new Prescription(name, standRankingMethod, siteSelector, cohortCutterCopy, null, minTimeSinceDamage, preventEstablishment);
+                var cohortCutter = GetTypePrivateField<ICohortCutter>(prescription, "cohortCutter");
+                var cohortCutterCopy = CopyCohortCutter(cohortCutter, cuttingMultiplier);
+                if (prescription is RepeatHarvest repeatHarvest)
+                {
+                    prescriptionCopy = new RepeatHarvest(name, standRankingMethod, siteSelector, cohortCutterCopy,
+                        prescription.SpeciesToPlant, minTimeSinceDamage, preventEstablishment, repeatHarvest.Interval,
+                        repeatHarvest.TimesToRepeat, repeatHarvest.HarvestExactCells);
+                }
+                else
+                {
+                    prescriptionCopy = new Prescription(name, standRankingMethod, siteSelector, cohortCutterCopy,
+                        prescription.SpeciesToPlant, minTimeSinceDamage, preventEstablishment);
+                }
             }
             return prescriptionCopy;
         }
@@ -240,7 +256,7 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
                     }
                 }
 
-                cohortSelectorCopy = multiSpeciesCohortSelector;
+                cohortSelectorCopy = multiSpeciesCohortSelectorCopy;
             }
             else
             {
@@ -253,8 +269,11 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
                     GetTypePrivateField<PartialCohortSelectors>(partialCohortCutter,
                         "partialCohortSelectors");
 
-                foreach (var partialCohortSelector in selectors.Values)
+                // Build new selectors, so that the original prescription keeps its own percentages.
+                var selectorsCopy = new PartialCohortSelectors();
+                foreach (var selector in selectors)
                 {
+                    var partialCohortSelector = selector.Value;
                     var percentageList =
                         GetTypePrivateField<IDictionary<ushort, Percentage>>(partialCohortSelector,
                             "percentages");
@@ -268,15 +287,15 @@ namespace Landis.Extension.SOSIELHarvest.Helpers
                         percentageListCopy.Add(percentage.Key, new Percentage(newValue));
                     }
 
-                    percentageList.Clear();
-
-                    foreach (var percentage in percentageListCopy)
-                    {
-                        percentageList.Add(percentage.Key, percentage.Value);
-                    }
+                    var agesAndRanges =
+                        GetTypePrivateField<AgesAndRanges>(partialCohortSelector, "agesAndRanges");
+                    var ages = GetTypePrivateField<List<ushort>>(agesAndRanges, "ages");
+                    var ranges = GetTypePrivateField<List<AgeRange>>(agesAndRanges, "ranges");
+                    selectorsCopy[selector.Key] = new Landis.Library.BiomassHarvest.SpecificAgesCohortSelector(
+                        ages, ranges, percentageListCopy);
                 }
 
-                return cohortCutter;
+                return new PartialCohortCutter(cohortSelectorCopy, selectorsCopy, HarvestExtensionMain.ExtType);
             }
 
             return new WholeCohortCutter(cohortSelectorCopy, HarvestExtensionMain.ExtType);
