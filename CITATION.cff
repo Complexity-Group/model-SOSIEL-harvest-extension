@@ -4,7 +4,7 @@ type: software
 title: "SOSIEL Harvest Extension"
 authors:
   - name: "Complexity Group"
-version: 3.0.0
+version: 3.1.0
 license: GPL-3.0-only
 url: "https://www.complexitygroup.org/model-SOSIEL-harvest-extension/"
 repository-code: "https://github.com/Complexity-Group/model-SOSIEL-harvest-extension"
