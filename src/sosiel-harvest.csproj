@@ -7,9 +7,9 @@
     <AssemblyCompany>The LANDIS-II Foundation</AssemblyCompany>
     <AssemblyProduct>Landis.Extension.SOSIELHarvest-v2</AssemblyProduct>
     <AssemblyCopyright>SOSIEL Inc.</AssemblyCopyright>
-    <AssemblyVersion>2.0.0</AssemblyVersion>
-	  <Version>2.0.0</Version>
-	  <FileVersion>2.0.0</FileVersion>
+    <AssemblyVersion>1.2.1</AssemblyVersion>
+	  <Version>1.2.1</Version>
+	  <FileVersion>1.2.1</FileVersion>
 	  <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <RepositoryUrl>https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest</RepositoryUrl>
