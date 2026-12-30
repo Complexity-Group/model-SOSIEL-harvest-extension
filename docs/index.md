@@ -61,3 +61,4 @@ If you come across any issue or suspected bug when using SHE, contact Garry Sotn
 - Mode 1: Ivan Pizhenko, Vadim Moskvin, Garry Sotnik, & Eugene Lobach
 - Mode 2: Vadim Moskvin, Garry Sotnik, & Eugene Lobach
 - Mode 3: Ivan Pizhenko & Garry Sotnik
+- Versions 1.2.1 and 3.0.0: Claude Opus 5.6 (AI model)
