@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (C) 2021 SOSIEL Inc. All rights reserved.
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -37,14 +36,6 @@ namespace Landis.Extension.SOSIELHarvest.Algorithm
                 foreach (var activeSite in stand)
                     _sites.Add(activeSite);
             }
-        }
-
-        public ActiveSite GetRandomSite()
-        {
-            var count = _sites.Count;
-            var random = new Random();
-            var index = random.Next(0, count - 1);
-            return _sites[index];
         }
 
         public Dictionary<Location, ActiveSite> GetActiveSites()

@@ -13,31 +13,25 @@ namespace Landis.Extension.SOSIELHarvest.Models
 {
     public class HarvestManager
     {
-        private Random _random;
         private readonly IEnumerable<Prescription> _prescriptions;
         private readonly ISiteVar<string> _harvestPrescriptionName;
         private readonly ISiteVar<SiteCohorts> _siteCohorts;
 
         private bool _isHarvestingFinished;
         private readonly Dictionary<Location, ActiveSite> _availableSites;
-        private readonly HashSet<Location> _harvestedSites;
 
-        private int _maxColumn;
-        private int _maxRow;
-
-        public int HarvestedSitesNumber => _harvestedSites.Count;
+        /// <summary>
+        /// Number of sites where some biomass was harvested.
+        /// </summary>
+        public int HarvestedSitesNumber { get; private set; }
 
         public HarvestManager(Area area, IEnumerable<Prescription> prescriptions,
             ISiteVar<string> harvestPrescriptionName, ISiteVar<SiteCohorts> siteCohorts)
         {
-            _prescriptions = prescriptions;
+            _prescriptions = prescriptions.ToList();
             _harvestPrescriptionName = harvestPrescriptionName;
             _siteCohorts = siteCohorts;
-            _random = new Random();
             _availableSites = area.GetActiveSites();
-            _maxColumn = _availableSites.Keys.Max(location => location.Column);
-            _maxRow = _availableSites.Keys.Max(location => location.Row);
-            _harvestedSites = new HashSet<Location>();
         }
 
         public int Harvest()
@@ -55,6 +49,7 @@ namespace Landis.Extension.SOSIELHarvest.Models
 
             foreach (var availableSite in GetSitesByRandomWalk())
             {
+                var harvestedAtSite = 0;
                 foreach (var prescription in _prescriptions)
                 {
                     var siteCohorts = _siteCohorts[availableSite];
@@ -65,11 +60,14 @@ namespace Landis.Extension.SOSIELHarvest.Models
                             continue;
 
                         _harvestPrescriptionName[availableSite] = prescription.Name;
-                        harvested[prescription] += HarvestSite(prescription, availableSite, siteCohorts);
+                        var harvestedByPrescription = HarvestSite(prescription, availableSite, siteCohorts);
+                        harvested[prescription] += harvestedByPrescription;
+                        harvestedAtSite += harvestedByPrescription;
                     }
                 }
 
-                _harvestedSites.Add(availableSite.Location);
+                if (harvestedAtSite > 0)
+                    HarvestedSitesNumber++;
 
                 if (CheckIsLimitReached(harvested))
                     break;
@@ -100,128 +98,86 @@ namespace Landis.Extension.SOSIELHarvest.Models
             return true;
         }
 
+        /// <summary>
+        /// Visits every active site of the management area once. The first site is selected at random. Each
+        /// next site is selected at random among the unvisited sites that are nearest to the previous site:
+        /// the adjacent ones or, if there are none, those on the closest surrounding ring that has any.
+        /// </summary>
         private IEnumerable<ActiveSite> GetSitesByRandomWalk()
         {
-            bool isSiteExist = false;
-            var firstSite = new ActiveSite();
-            do
-            {
-                var row = _random.Next(_maxRow);
-                var column = _random.Next(_maxColumn);
-                var location = new Location(row, column);
-                if (_availableSites.ContainsKey(location))
-                {
-                    firstSite = _availableSites[location];
-                    yield return firstSite;
-                    isSiteExist = true;
-                }
-            } while (isSiteExist == false);
+            var unvisited = new HashSet<Location>(_availableSites.Keys);
+            if (unvisited.Count == 0)
+                yield break;
 
-            List<Location> neighboursCoordinates;
-            do
+            var location = SelectRandom(_availableSites.Keys.ToList());
+            while (true)
             {
-                neighboursCoordinates = GetAvailableNeighborCoordinates(firstSite);
-                if (neighboursCoordinates.Count == 0)
-                    yield break;
-
-                var location = neighboursCoordinates[_random.Next(neighboursCoordinates.Count - 1)];
+                unvisited.Remove(location);
                 yield return _availableSites[location];
-            } while (neighboursCoordinates.Count != 0);
+                if (unvisited.Count == 0)
+                    yield break;
+                location = SelectRandom(GetNearestLocations(location, unvisited));
+            }
         }
 
-        private List<Location> GetAvailableNeighborCoordinates(ActiveSite activeSite)
+        private static Location SelectRandom(IReadOnlyList<Location> locations)
         {
-            var availableSitesCoordinates = new List<Location>();
-            var location = activeSite.Location;
-            int distance = 1;
+            // Use the LANDIS-II generator, so that the scenario's random number seed controls the selection.
+            var index = (int)(PlugIn.ModelCore.GenerateUniform() * locations.Count);
+            return locations[Math.Min(index, locations.Count - 1)];
+        }
 
-            while (availableSitesCoordinates.Count == 0 && (activeSite.Location.Row + distance <= _maxRow ||
-                                                            activeSite.Location.Row - distance >= 0
-                                                            || activeSite.Location.Column + distance <=
-                                                            _maxColumn &&
-                                                            activeSite.Location.Column >= 0))
+        private static List<Location> GetNearestLocations(Location center, HashSet<Location> unvisited)
+        {
+            // Search ring by ring while that is cheaper than checking every unvisited site.
+            var nearest = new List<Location>();
+            var checkedCount = 0;
+            for (var distance = 1; checkedCount + 8 * distance <= Math.Max(8, unvisited.Count); distance++)
             {
-                int row = location.Row - distance;
-                row = NormalizeRow(row);
-                int column = location.Column - distance;
-                column = NormalizeColumn(column);
-                var leftTopCorner = new Location(row, column);
-                row = location.Row - distance;
-                row = NormalizeRow(row);
-                column = location.Column + distance;
-                column = NormalizeColumn(column);
-                var rightTopCorner = new Location(row, column);
-                row = location.Row + distance;
-                row = NormalizeRow(row);
-                column = location.Column + distance;
-                column = NormalizeColumn(column);
-                var rightBottomCorner = new Location(row, column);
-                row = location.Row + distance;
-                row = NormalizeRow(row);
-                column = location.Column - distance;
-                column = NormalizeColumn(column);
-                var leftBottomCorner = new Location(row, column);
-
-                var nextLocation = leftTopCorner;
-                do
+                foreach (var location in GetRing(center, distance))
                 {
-                    availableSitesCoordinates.Add(nextLocation);
-                    nextLocation = new Location(nextLocation.Row, nextLocation.Column + 1);
-                } while (nextLocation != rightTopCorner);
-
-                do
-                {
-                    availableSitesCoordinates.Add(nextLocation);
-                    nextLocation = new Location(nextLocation.Row + 1, nextLocation.Column);
-                } while (nextLocation != rightBottomCorner);
-
-                do
-                {
-                    availableSitesCoordinates.Add(nextLocation);
-                    nextLocation = new Location(nextLocation.Row, nextLocation.Column - 1);
-                } while (nextLocation != leftBottomCorner);
-
-                do
-                {
-                    availableSitesCoordinates.Add(nextLocation);
-                    nextLocation = new Location(nextLocation.Row - 1, nextLocation.Column);
-                } while (nextLocation != leftTopCorner);
-
-                var toDelete = new List<Location>();
-                foreach (var availableSitesCoordinate in availableSitesCoordinates)
-                {
-                    if (_harvestedSites.Contains(availableSitesCoordinate) || !_availableSites.ContainsKey(availableSitesCoordinate))
-                        toDelete.Add(availableSitesCoordinate);
+                    if (unvisited.Contains(location))
+                        nearest.Add(location);
                 }
-
-                foreach (var locationToDelete in toDelete)
-                {
-                    availableSitesCoordinates.Remove(locationToDelete);
-                    _harvestedSites.Add(locationToDelete);
-                }
-
-                distance++;
+                if (nearest.Count > 0)
+                    return nearest;
+                checkedCount += 8 * distance;
             }
 
-            return availableSitesCoordinates;
+            var minDistance = int.MaxValue;
+            foreach (var location in unvisited)
+            {
+                var distance = Math.Max(
+                    Math.Abs(location.Row - center.Row), Math.Abs(location.Column - center.Column));
+                if (distance > minDistance)
+                    continue;
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    nearest.Clear();
+                }
+                nearest.Add(location);
+            }
+            return nearest;
         }
 
-        private int NormalizeColumn(int column)
+        private static IEnumerable<Location> GetRing(Location center, int distance)
         {
-            if (column < 0)
-                return 0;
-            if (column > _maxColumn)
-                return _maxColumn;
-            return column;
-        }
+            for (var row = center.Row - distance; row <= center.Row + distance; row++)
+            {
+                // Rows and columns are numbered from 1.
+                if (row < 1)
+                    continue;
 
-        private int NormalizeRow(int row)
-        {
-            if (row < 0)
-                return 0;
-            if (row > _maxRow)
-                return _maxRow;
-            return row;
+                // The top and bottom rows of the ring are complete, the others have only the two end columns.
+                var isFullRow = Math.Abs(row - center.Row) == distance;
+                var step = isFullRow ? 1 : 2 * distance;
+                for (var column = center.Column - distance; column <= center.Column + distance; column += step)
+                {
+                    if (column >= 1)
+                        yield return new Location(row, column);
+                }
+            }
         }
     }
 }
