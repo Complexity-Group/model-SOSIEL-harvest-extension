@@ -137,7 +137,8 @@ namespace Landis.Extension.SOSIELHarvest.Models
                             }
 
                             var siteMaturityProportion = Math.Abs(siteBiomass) < 0.0001 
-                                ? 0 : (siteMaturity / siteBiomass) * 2;
+                                ? 0 : siteMaturity / siteBiomass;
+                            standMaturityProportion += siteMaturityProportion;
                             results.ManagementAreaBiomass[key] += siteBiomass;
                         }
                         standMaturityProportion /= stand.Count();
@@ -146,7 +147,7 @@ namespace Landis.Extension.SOSIELHarvest.Models
 
                     manageAreaMaturityProportion /= area.ManagementArea.StandCount;
                     results.ManagementAreaBiomass[key] = results.ManagementAreaBiomass[key] / 100 * PlugIn.ModelCore.CellArea;
-                    results.ManagementAreaHarvested[key] = _harvested[key] * PlugIn.ModelCore.CellArea;
+                    results.ManagementAreaHarvested[key] = _harvested[key] / 100 * PlugIn.ModelCore.CellArea;
                     results.ManagementAreaMaturityPercent[key] = 100 * manageAreaMaturityProportion;
                 }
             }

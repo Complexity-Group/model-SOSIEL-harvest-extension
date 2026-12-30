@@ -8,13 +8,13 @@ namespace Landis.Extension.SOSIELHarvest
 {
     public static class SiteVars
     {
-        private static ISiteVar<SiteCohorts> _biomassCohorts;
+        private static ISiteVar<SiteCohorts> _cohorts;
 
         public static void Initialize()
         {
 
-            _biomassCohorts = PlugIn.ModelCore.GetSiteVar<SiteCohorts>("Succession.UniversalCohorts");
-            //if (_biomassCohorts == null)
+            _cohorts = PlugIn.ModelCore.GetSiteVar<SiteCohorts>("Succession.UniversalCohorts");
+            //if (_cohorts == null)
             //{
             //    throw new System.ApplicationException(
             //        "Biomass cohorts not found. Please double-check that this extension" +
@@ -23,8 +23,9 @@ namespace Landis.Extension.SOSIELHarvest
         }
 
         /// <summary>
-        /// Biomass cohorts at the each site.
+        /// Cohorts at each site. Available in every mode, unlike BiomassHarvest.SiteVars.Cohorts,
+        /// which is only set when Biomass Harvest is running (Mode 2).
         /// </summary>
-        //public static ISiteVar<SiteCohorts> BiomassCohorts { get => _biomassCohorts; }
+        public static ISiteVar<SiteCohorts> Cohorts { get => _cohorts; }
     }
 }

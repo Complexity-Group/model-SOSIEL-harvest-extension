@@ -77,23 +77,17 @@ namespace Landis.Extension.SOSIELHarvest.Models
                 }
 
                 var r = new SpeciesBiomassRecord(managementArea.MapCode);
-                foreach (var species in PlugIn.ModelCore.Species)
+                foreach (var stand in managementArea)
                 {
-                    double biomass = 0.0;
-                    foreach (var stand in managementArea)
+                    r.SiteCount += stand.SiteCount;
+                    foreach (var site in stand)
                     {
-                        r.SiteCount += stand.SiteCount;
-                        foreach (var site in stand)
+                        foreach (var speciesCohorts in SiteVars.Cohorts[site])
                         {
-                            var cohorts = BiomassHarvest.SiteVars.Cohorts[site][species];
-                            if (cohorts != null)
-                            {
-                                foreach (var cohort in cohorts)
-                                    biomass += cohort.Data.Biomass;
-                            }
+                            foreach (var cohort in speciesCohorts)
+                                r.TotalAboveGroundBiomass[speciesCohorts.Species.Index] += cohort.Data.Biomass;
                         }
                     }
-                    r.TotalAboveGroundBiomass[species.Index] = biomass;
                 }
                 r.UpdateAverageAboveGroundBiomass();
                 speciesByManagementArea.Add(managementArea.MapCode, r);
