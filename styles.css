@@ -99,3 +99,11 @@ input[type=search]:focus-visible,select:focus-visible{outline:3px solid var(--fo
 .names{margin:0;color:var(--ink2)}.tm.txt{gap:20px 44px}
 #how,#get,#team{scroll-margin-top:62px}
 @media(max-width:760px){.toc li{grid-template-columns:28px 1fr}.toc span{grid-column:2}}
+
+.paper{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;padding:20px 0;border-top:1px solid var(--rule)}
+.paper .cover{display:block}
+.paper img{display:block;width:100%;height:auto;border:1px solid #cfcabe}
+.paper h3{font-weight:400;font-size:1.45rem;line-height:1.2;letter-spacing:-.015em;margin:0}
+.paper .pl{font:500 .8rem/1.5 var(--sans);color:var(--ink2);margin:8px 0 0}
+.paper .doc{font-size:1.05rem;line-height:1.35;margin:10px 0 0}
+@media(max-width:520px){.paper{grid-template-columns:96px 1fr;gap:18px}}
