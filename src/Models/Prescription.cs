@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (C) 2021 SOSIEL Inc. All rights reserved.
 
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 using Landis.Library.UniversalCohorts;
 
@@ -49,6 +51,11 @@ namespace Landis.Extension.SOSIELHarvest.Models
             }
 
             return true;
+        }
+
+        public bool CheckStandToHarvest(IReadOnlyCollection<SiteCohorts> standCohorts)
+        {
+            return SiteSelectionRules.All(rule => rule.CheckStand(standCohorts));
         }
 
         public Prescription Copy(string name, float targetHarvestSize)

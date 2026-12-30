@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (C) 2021 SOSIEL Inc. All rights reserved.
 
+using System.Collections.Generic;
+using System.Linq;
+
 using Landis.Utilities;
 using Landis.Library.UniversalCohorts;
 
@@ -33,6 +36,18 @@ namespace Landis.Extension.SOSIELHarvest.Models
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// Checks that the required percentage of the stand's sites have the species in the age range,
+        /// like the percentage of cells in the forest type table of Base Harvest.
+        /// </summary>
+        public bool CheckStand(IReadOnlyCollection<SiteCohorts> standCohorts)
+        {
+            // Allow for the rounding of percentages that are read as single-precision numbers.
+            const double tolerance = 1e-6;
+            var matchingSites = standCohorts.Count(CheckSite);
+            return matchingSites >= standCohorts.Count * ((double)Percentage - tolerance);
         }
     }
 }
