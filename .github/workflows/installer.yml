@@ -1,0 +1,44 @@
+name: Build test installer
+on:
+  push:
+    branches: [rebuild-installer]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.event.head_commit.message != 'Test output'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./build-in/build.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: built, path: "stage/*"}
+  test:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: upgrade, l: 'fuel41,fire41,out41,bsnew,she300,she'}
+          - {n: new, l: 'she,bsnew,fuel41,fire41,out41'}
+          - {n: old300, l: 'fuel41,fire41,out41,bsnew,she300'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: built, path: stage}
+      - shell: pwsh
+        continue-on-error: true
+        run: ./build-in/test.ps1 '${{ matrix.l }}'
+      - if: always()
+        shell: bash
+        run: |
+          mkdir -p out && cp -r logs out/${{ matrix.n }} && cp stage/build.txt stage/*-setup.exe out/
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f out && git commit -qm "Test output"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push && break; sleep $((RANDOM%5+1)); done

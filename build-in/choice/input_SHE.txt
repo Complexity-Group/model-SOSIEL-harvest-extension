@@ -1,0 +1,34 @@
+LandisData  "SOSIEL Harvest"
+Mode	1
+Timestep	10
+"SOSIEL Harvest"	input_SOSIEL_SHE.txt
+"ManagementAreas"	ecoregions.img
+"Stands"	Stand_Map.img
+
+DecisionOptions
+DO	MM1-1_DO1
+TargetHarvestSize	2000
+ForestType
+	confrslt	30-350	10
+CohortsRemoved
+	confsens	50-200	90
+	confrslt	50-350	90
+	brdlsens	50-400	100
+	brdlrslt	50-300	37
+DO	MM1-1_DO2
+TargetHarvestSize	500
+ForestType
+	confrslt	30-350	10
+CohortsRemoved
+	confsens	50-200	90
+	confrslt	50-350	90
+DO	MM2-1_DO1
+TargetHarvestSize	1000
+ForestType
+	confrslt	30-350	10
+CohortsRemoved
+	confsens	1-50	80
+	confrslt	1-50	80
+
+AgentToManagementArea
+FM1	1	RandomWalk	1

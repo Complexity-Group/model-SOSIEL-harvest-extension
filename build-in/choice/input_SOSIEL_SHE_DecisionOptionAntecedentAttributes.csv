@@ -1,0 +1,4 @@
+DecisionOption,AntecedentVariable,AntecedentOperator,AntecedentValue,AntecedentReference,AntecedentValueType
+MM1-1_DO1,ManageAreaBiomass,>,0,,Double
+MM1-1_DO2,ManageAreaBiomass,>,0,,Double
+MM2-1_DO1,ManageAreaBiomass,>,0,,Double

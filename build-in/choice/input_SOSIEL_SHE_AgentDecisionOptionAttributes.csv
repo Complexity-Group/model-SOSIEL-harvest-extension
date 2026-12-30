@@ -1,0 +1,2 @@
+Agent,DecisionOptions
+FM1,MM1-1_DO1<G1<2000>&G2<-0.05>>; MM1-1_DO2<G1<500>&G2<-0.01>>; MM2-1_DO1<G1<1000>&G2<-0.02>>;
