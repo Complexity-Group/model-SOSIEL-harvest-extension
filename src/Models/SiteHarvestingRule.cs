@@ -43,6 +43,9 @@ namespace Landis.Extension.SOSIELHarvest.Models
             if (_siteHarvestingRule.SpeciesName.Equals(cohort.Species.Name) == false)
                 return 0;
 
+            if (cohort.Data.Age < _siteHarvestingRule.MinAge || cohort.Data.Age > _siteHarvestingRule.MaxAge)
+                return 0;
+
             return (int) (cohort.Data.Biomass * (double) _siteHarvestingRule.Percentage);
         }
     }

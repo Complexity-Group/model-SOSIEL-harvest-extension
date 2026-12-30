@@ -5,6 +5,8 @@ namespace Landis.Extension.SOSIELHarvest.Output
 {
     public class FMDOUsageOutput
     {
+        public int Timestep { get; set; }
+
         public int Iteration { get; set; }
 
         public string ManagementArea { get; set; }
