@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOSIEL Harvest Extension | Complexity Group</title>
+<link rel="canonical" href="https://www.complexitygroup.org/model-SOSIEL-harvest-extension/">
+<meta name="description" content="An extension for the LANDIS-II forest landscape model that simulates how forest managers and other agents learn, interact, and make decisions as the forest changes.">
+<link rel="stylesheet" href="styles.css?v=20261227a">
+</head>
+<body>
+<div class="top"><div class="bar"><a class="mark" href="#title">SOSIEL Harvest Extension</a><nav aria-label="Page sections"><a href="#how">Model</a><a href="#get">Download</a><a href="#notes">Notes</a><a href="#cite">Cite</a></nav></div></div>
+<header class="hero w">
+<h1 id="title"><span>SOSIEL</span><span class="it">Harvest Extension</span></h1>
+<p>An extension for the LANDIS-II forest landscape model that simulates how forest managers and other agents learn, interact and make decisions as the forest changes.</p>
+</header>
+<main>
+<div class="line"></div>
+<div class="intro w">
+<p class="eyebrow">The model</p>
+<h2 class="big">Agents that <mark>learn and adapt</mark> with the forest</h2>
+<p>LANDIS-II simulates how a forest landscape changes over time. The SOSIEL Harvest Extension (SHE) adds the people who manage it. Each agent has goals and limited knowledge, sees the results of its past decisions, learns from them and from other agents, and decides what to do next, alone or together.</p>
+<p>SOSIEL (pronounced ˈsōSHəl) stands for Self-Organizing Social &amp; Inductive Evolutionary Learning.</p>
+</div>
+<div class="frame">
+<section class="kpis line" aria-label="The extension in numbers">
+<div class="kpi"><div class="l">Cognitive processes</div><div class="v">9</div><div class="n">five for learning, four for making decisions</div></div>
+<div class="kpi"><div class="l">Cognitive levels</div><div class="v">4</div><div class="n">from basic choice to the full set of processes</div></div>
+<div class="kpi"><div class="l">Modes</div><div class="v">3</div><div class="n">used alone or in combination</div></div>
+<div class="kpi"><div class="l">Source code version</div><div class="v">2.0</div><div class="n">for LANDIS-II v8</div></div>
+</section>
+<section class="sec line" id="how">
+<div class="hd"><p class="eyebrow"><b>01</b>Processes</p><h2>How an agent thinks</h2><p class="sub">The order in which an agent goes through the nine processes in a time period. In the first period there are no results to learn from yet, so only the last four run.</p></div>
+<div class="bd"><ol class="toc"><li>Anticipatory learning<span>Compares results with expectations, updates what the agent expects from its options, and sets how confident it is of reaching its goals.</span></li><li>Goal prioritizing<span>Uses what was learned to reconsider how important each goal is.</span></li><li>Counterfactual thinking<span>When unconfident, checks whether another known option would have been better.</span></li><li>Innovating<span>If no better option is found, creates a new one from experience.</span></li><li>Social learning<span>Learns options from neighbors in the agent’s social network.</span></li><li>Goal selecting<span>Ranks the goals to focus on, with more important goals more likely to come first.</span></li><li>Satisficing<span>Picks the option that seems best for the goal, among those the agent knows and that fit current conditions.</span></li><li>Signaling<span>If the choice is a collective action, tells others of the agent’s interest in joining.</span></li><li>Action-taking<span>Acts alone, acts with others, or does nothing.</span></li></ol></div>
+</section>
+<section class="sec line">
+<div class="hd"><p class="eyebrow"><b>02</b>Levels</p><h2>Four levels of cognition</h2><p class="sub">Each level adds processes to the one before, so you can test how much the way agents think changes the results.</p></div>
+<div class="bd"><div class="tblwrap"><table class="lv"><thead><tr><th scope="col">Level</th><th scope="col">Processes added</th><th scope="col">What agents can do</th></tr></thead><tbody>
+<tr><th scope="row">Level 1</th><td>Goal selecting, satisficing, signaling, action-taking</td><td>Choose from their first set of options, using what they knew at the start</td></tr>
+<tr><th scope="row">Level 2</th><td>Anticipatory learning, goal prioritizing</td><td>Learn from their own results</td></tr>
+<tr><th scope="row">Level 3</th><td>Social learning</td><td>Learn options from others</td></tr>
+<tr><th scope="row">Level 4</th><td>Counterfactual thinking, innovating</td><td>Create new options</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="sec line">
+<div class="hd"><p class="eyebrow"><b>03</b>Modes</p><h2>Three ways to use it</h2><p class="sub">A simulation can use one mode or several, with a mode assigned to each agent.</p></div>
+<div class="bd"><div class="tblwrap"><table class="lv"><thead><tr><th scope="col">Mode</th><th scope="col">Intended for</th><th scope="col">How decisions are carried out</th></tr></thead><tbody>
+<tr><th scope="row">Mode 1</th><td>Forest management at the scale of single sites</td><td>By SHE, through LANDIS-II’s harvest management library</td></tr>
+<tr><th scope="row">Mode 2</th><td>Forest management from stands to whole landscapes</td><td>By the Biomass Harvest extension</td></tr>
+<tr><th scope="row">Mode 3</th><td>Agents that do not directly interact with the forest</td><td>No direct effect on the forest</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="sec line" id="get">
+<div class="hd"><p class="eyebrow"><b>04</b>Download</p><h2>Get the extension</h2><p class="sub">Version 2.0 is for LANDIS-II v8. The last installer for LANDIS-II v7 is still available.</p></div>
+<div class="bd"><ul class="res">
+<li><h3>Version 2.0</h3><p class="pl">For LANDIS-II v8 · July 2025 · Windows installer</p><a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/raw/master/deploy/installer/LANDIS-II-V8%20SOSIEL%20Harvest%202.0-setup.exe">Download installer</a><p class="doc">The latest release. Install LANDIS-II v8 first.</p></li>
+<li><h3>Example files</h3><p class="pl">For version 2.0</p><a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/tree/master/tests/Core8.0-SOSIEL2.0">View on GitHub</a><p class="doc">Input files for a complete simulation, to run or adapt.</p></li>
+<li><h3>Source code, version 2.0</h3><p class="pl">For LANDIS-II v8 · C#</p><a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension">View on GitHub</a><p class="doc">A fork of the LANDIS-II Foundation’s repository.</p></li>
+<li><h3>Version 1.1.14</h3><p class="pl">For LANDIS-II v7 · Windows installer</p><a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/raw/master/deploy/past-releases/LANDIS-II-V7%20SOSIEL%20Harvest%201.1.14-setup.exe">Download installer</a><p class="doc">Install LANDIS-II v7 first and, for Mode 2, the Biomass Harvest extension.</p></li>
+</ul></div>
+</section>
+</div>
+<div class="end line"></div>
+</main>
+<footer>
+<dl class="frame">
+<div class="f line" id="notes"><dt>User guide</dt><dd><p>The <a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/docs/SOSIEL%20Harvest%20Extension%20v2.0%20User%20Guide.pdf">user guide for version 2.0</a> describes the input files, settings and output files of each mode.</p></dd></div>
+<div class="f line"><dt>Results</dt><dd><p>Each run writes an event log, with the options chosen and any new options created, and a table for each agent, with its conditions and decisions at every time step.</p></dd></div>
+<div class="f line"><dt>Limits</dt><dd><p>SHE is compatible with all LANDIS-II succession extensions but has been tested only with Biomass Succession.</p></dd></div>
+<div class="f line" id="team"><dt>Extension Development Team</dt><dd><div class="tm txt"><div><p class="role">Design</p><p class="names">Garry Sotnik<br>Brooke A. Cassell (Mode 2)<br>Robert M. Scheller (Mode 2)</p></div><div><p class="role">Development</p><p class="names">Ivan Pizhenko (Modes 1 and 3)<br>Vadim Moskvin (Modes 1 and 2)<br>Garry Sotnik<br>Eugene Lobach (Modes 1 and 2)</p></div></div></dd></div>
+<div class="f line" id="cite"><dt>How to cite</dt><dd><p>For any mode, the SOSIEL algorithm:</p><p>Sotnik, G. (2018). The SOSIEL Platform: Knowledge-based, cognitive, and multi-agent. <em>Biologically Inspired Cognitive Architectures, 26</em>, 103–117. <a href="https://doi.org/10.1016/j.bica.2018.09.001">https://doi.org/10.1016/j.bica.2018.09.001</a></p><p>For Mode 2, also the extension and Biomass Harvest:</p><p>Sotnik, G., Cassell, B. A., Duveneck, M. J., &amp; Scheller, R. M. (2022). A new agent-based model provides insight into deep uncertainty faced in simulated forest management. <em>Landscape Ecology, 37</em>, 1251–1269. <a href="https://doi.org/10.1007/s10980-021-01324-5">https://doi.org/10.1007/s10980-021-01324-5</a></p><p>Gustafson, E. J., Shifley, S. R., Mladenoff, D. J., Nimerfro, K. K., &amp; He, H. S. (2000). Spatial simulation of forest succession and timber harvesting using LANDIS. <em>Canadian Journal of Forest Research, 30</em>(1), 32–43. <a href="https://doi.org/10.1139/x99-188">https://doi.org/10.1139/x99-188</a></p></dd></div>
+<div class="f line" id="disclosure"><dt>Research methods disclosure</dt><dd><p>During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with designing the page layout, writing the HTML and CSS code, and drafting the explanatory text from the extension’s documentation, user guide and source code and from Sotnik (2018). This disclosure covers the page, not the extension’s code. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.</p></dd></div>
+<div class="f line"><dt>Sources</dt><dd><p>The process descriptions follow Sotnik (2018). This repository is a fork of <a href="https://github.com/LANDIS-II-Foundation/Extension-SOSIEL-Harvest">LANDIS-II-Foundation/Extension-SOSIEL-Harvest</a>.</p></dd></div>
+<div class="f line"><dt>License</dt><dd><p><a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/HEAD/LICENSE">GNU General Public License v3.0</a>. The original code by SOSIEL Inc. was released under the GNU Lesser General Public License v3.0 or later, and the LANDIS-II Foundation’s repository uses the Apache License 2.0. Both allow this. The installers have their own terms. <a href="https://github.com/Complexity-Group/model-SOSIEL-harvest-extension">Source code</a>. See also <a href="https://www.complexitygroup.org/database-worldwide-climate-action-plans/">Worldwide Climate Action Plans</a>, <a href="https://www.complexitygroup.org/report-generator-climate-adaptation-plans/">Climate Adaptation Report Generator</a>, <a href="https://www.complexitygroup.org/dashboard-california-ecological-footprint/">California&#39;s Ecological Footprint</a> and <a href="https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/">California ecoregion capacity</a>.</p></dd></div>
+</dl>
+<div class="end line"></div>
+</footer>
+<!-- Counts visits. The file is in the main site's repository. -->
+<script src="/analytics.js" async></script>
+</body>
+</html>
