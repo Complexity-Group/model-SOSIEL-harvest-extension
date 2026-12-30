@@ -347,8 +347,8 @@ namespace Landis.Extension.SOSIELHarvest.Configuration
             return result;
         }
 
-        private static readonly Regex _decisionPattern = new Regex(@"(MM\d+-\d+_DO\d+)<((?:G\d+<\d+\.?\d*>&?)+)>");
-        private static readonly Regex _goalPattern = new Regex(@"(G\d+)<(\d+\.?\d*)>");
+        private static readonly Regex _decisionPattern = new Regex(@"(MM\d+-\d+_DO\d+)<((?:G\d+<-?\d+\.?\d*>&?)+)>");
+        private static readonly Regex _goalPattern = new Regex(@"(G\d+)<(-?\d+\.?\d*)>");
 
         private static Dictionary<string, Dictionary<string, double>> ParseAgentDecisionOptions(string decisionOptions)
         {
