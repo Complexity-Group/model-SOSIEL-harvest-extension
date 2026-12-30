@@ -10,9 +10,9 @@ The SOSIEL (proper noun, ˈsōSHəl; stands for Self-Organizing Social & Inducti
 
 # Release Notes
 
-- Latest release: Version 3.0.0 for LANDIS-II v8 — December 2026
-- [SHE User Guide](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/docs/SOSIEL%20Harvest%20Extension%20v3.0.0%20User%20Guide.pdf).
-- **Before you upgrade:** `TargetHarvestSize` in Mode 1 is now in metric tons. Convert existing targets first, as described on page 3 of the user guide.
+- Latest release: Version 3.1.0 for LANDIS-II v8 — December 2026. It uses SOSIEL 3.1.0, so results can differ from version 3.0.0.
+- [SHE User Guide](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/docs/SOSIEL%20Harvest%20Extension%20v3.1.0%20User%20Guide.pdf).
+- **Before you upgrade:** `TargetHarvestSize` in Mode 1 is in metric tons. Convert targets made for versions before 3.0.0 first, as described on page 3 of the user guide.
 - [Version 1.2.1](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/raw/master/deploy/past-releases/LANDIS-II-V8%20SOSIEL%20Harvest%201.2.1-setup.exe) is still available for Biomass Succession 7.1.1 or earlier.
 
 # Requirements
@@ -26,7 +26,7 @@ To use SHE, you need:
 
 # Download and Install the Extension
 
-The latest version can be downloaded [here](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/deploy/installer/LANDIS-II-V8%20SOSIEL%20Harvest%203.0.0-setup.exe).  (Look for the download icon in the upper right corner.)  Launch the installer.
+The latest version can be downloaded [here](https://github.com/Complexity-Group/model-SOSIEL-harvest-extension/blob/master/deploy/installer/LANDIS-II-V8%20SOSIEL%20Harvest%203.1.0-setup.exe).  (Look for the download icon in the upper right corner.)  Launch the installer.
 
 # Example Files
 
