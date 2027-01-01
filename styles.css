@@ -133,7 +133,7 @@ input[type=search]:focus-visible,select:focus-visible{outline:3px solid var(--fo
 @media(max-height:480px){.site{position:relative}}
 @media print{.site,.site-skip{display:none}}
 /* The page bar scrolls away under the site header, as on complexitykids.org/books.html */
-.top{position:static}
+.top{position:relative}
 .top nav a{height:54px}
 html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 @media(max-width:860px){html{scroll-padding-top:105px}}
