@@ -12,7 +12,7 @@ Garry Sotnik is the Maintainer of this repository.
 
 ## Project page
 
-The live page is `index.html`, styled by `styles.css`. Its development team section is headed "Extension Design & Development Teams", and its note on AI use is headed "Acknowledgments".
+The live page is `index.html`, styled by `styles.css`. Its development team section is headed "Extension Design & Development Teams", and its note on AI use is headed "Acknowledgements".
 
 ## License
 
