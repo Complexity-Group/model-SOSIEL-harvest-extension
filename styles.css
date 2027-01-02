@@ -171,7 +171,8 @@ ul.team{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:20px 12
 @media(max-width:700px){:root{--edge:12px}.w,.hd,.bd,footer dt,footer dd{padding-left:14px;padding-right:14px}.kpi{padding-left:14px;padding-right:14px}.up{right:14px}}
 @media(max-width:360px){mark,h1,h2{white-space:normal;overflow-wrap:break-word}footer dd a{overflow-wrap:anywhere}}
 
-/* The study: heading on the left, text on the right, so the text fills the width */
-.intro.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
-.intro.split p:not(.eyebrow){color:var(--ink2);font-size:1.08rem;max-width:none}.intro.split>div+div>p:first-child{margin-top:0}
-@media(max-width:860px){.intro.split{grid-template-columns:minmax(0,1fr)}}
+/* Intro: heading on top, text in two columns below */
+.intro h2.big{max-width:none}
+.intro .cols{columns:2;column-gap:56px;margin-top:24px}
+.intro .cols>p{color:var(--ink2);font-size:1.08rem;max-width:none}.intro .cols>p:first-child{margin-top:0}
+@media(max-width:860px){.intro .cols{columns:1}}
